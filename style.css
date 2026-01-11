@@ -1,0 +1,490 @@
+/* ====================
+   GLOBAL STYLES & VARIABLES
+==================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Color Palette based on the image */
+    --bg-color: #080808; /* Deep dark background */
+    --text-color: #ffffff;
+    --main-color: #00e5ff; /* Bright Cyan/Blue */
+    --secondary-color: #9d4edd; /* Bright Purple */
+    --dark-blue: #0a192f;
+    --gradient-text: linear-gradient(45deg, var(--main-color), var(--secondary-color));
+    /* The glowing background effect */
+    --gradient-bg: radial-gradient(circle at top left, rgba(0, 229, 255, 0.2), transparent 40%),
+                   radial-gradient(circle at bottom right, rgba(157, 78, 221, 0.2), transparent 40%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+    position: relative; /* Needed for background elements */
+    background-image: var(--gradient-bg);
+    background-attachment: fixed; /* Makes the glow stay while scrolling */
+}
+
+/* Reusable Components */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    display: inline-block;
+    border-bottom: 3px solid var(--main-color);
+    padding-bottom: 5px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: var(--main-color);
+    color: var(--bg-color);
+    border-radius: 4rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+    box-shadow: 0 0 1rem var(--main-color);
+}
+
+.btn:hover {
+    box-shadow: none;
+    background: transparent;
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+}
+
+/* ====================
+   NAVBAR
+==================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(8, 8, 8, 0.8); /* Semi-transparent background */
+    backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--main-color);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 3rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--main-color);
+}
+
+/* ====================
+   HOME SECTION
+==================== */
+.home-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.home-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* The "It's me" part */
+.home-content h3:nth-of-type(1) {
+    margin-bottom: 1rem;
+}
+
+/* The "And I'm a" part */
+.home-content h3:nth-of-type(2) {
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+span.typewriter-text {
+    color: var(--main-color); /* The running text color */
+}
+
+.home-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-content p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.social-media {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-media a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    color: var(--main-color);
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-media a:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 1rem var(--main-color);
+}
+
+.home-image {
+    width: 100%;
+}
+
+.home-image img {
+    width: 100%;
+    border-radius: 100px;
+    /* The blue/purple glowing shadow effect around the image */
+    box-shadow: 0 0 30px rgba(140, 0, 255, 0.3), 
+                40px 40px 40px rgba(157, 78, 221, 0.3);
+}
+
+/* ====================
+   BIO SECTION
+==================== */
+.bio-container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    background: var(--dark-blue);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(204, 0, 255, 0.1);
+}
+
+.bio-image {
+    flex: 1;
+}
+
+.bio-image img {
+    width: 100%;
+    border-radius: 15px;
+    border-left: 5px solid var(--main-color);
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.bio-content {
+    flex: 2;
+}
+
+.bio-content h3 {
+    font-size: 1.5rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.bio-content p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    color: #d1d1d1;
+}
+
+.skills h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.skill-tags span {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--main-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--main-color);
+}
+
+/* ====================
+   EDUCATION & EXPERIENCE COMMON STYLES
+==================== */
+.timeline-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+/* The large "2023-2027" background text */
+.bg-text {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.1); /* Outline effect */
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.timeline-container, .experience-list {
+    position: relative;
+    z-index: 1; /* Brings content above the bg-text */
+    display: flex;
+    gap: 3rem;
+}
+
+.timeline-item h3, .exp-details h3 {
+    font-size: 1.3rem;
+    color: var(--main-color);
+    margin-bottom: 0.5rem;
+}
+
+.date {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.timeline-item p, .exp-details p {
+    line-height: 1.6;
+}
+
+/* Specific Education Styling */
+.timeline-item.left, .timeline-item.right {
+    flex: 1;
+}
+
+.timeline-item.right h3:nth-of-type(2) {
+    margin-top: 2rem;
+}
+
+.timeline-item ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.timeline-item ul li {
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+/* Adding custom bullets to the list */
+.timeline-item ul li::before {
+    content: '•';
+    color: var(--main-color);
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Specific Experience Styling */
+.experience-section .section-title {
+    margin-bottom: 4rem;
+}
+
+.experience-list {
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 800px;
+}
+
+.exp-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.icon-arrow {
+    color: var(--main-color);
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+/* ====================
+   PROJECTS SECTION
+==================== */
+.projects-section {
+    position: relative;
+}
+
+/* The dot pattern background */
+.bg-dots {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    width: 200px;
+    height: 200px;
+    background-image: radial-gradient(rgba(0, 229, 255, 0.3) 2px, transparent 2px);
+    background-size: 20px 20px;
+    z-index: 0;
+}
+.dots-2 {
+     top: auto;
+     bottom: 15%;
+     left: auto;
+     right: 5%;
+}
+
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.project-card {
+    background: var(--dark-blue);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--main-color);
+}
+
+.project-img-box {
+    height: 180px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Different colored backgrounds for project logos */
+.color-1 { background: #1a1a1a; border-bottom: 4px solid #ffdd00; }
+.color-2 { background: #1a1a1a; border-bottom: 4px solid #00aaff; }
+
+.project-img-box img {
+    max-height: 80%;
+    max-width: 80%;
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    color: #d1d1d1;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.project-tags span {
+    font-size: 0.8rem;
+    padding: 0.3rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    color: #aaa;
+}
+
+/* ====================
+   CONTACT SECTION
+==================== */
+.contact-section {
+    text-align: center;
+}
+
+.center {
+    display: block;
+    margin: 0 auto 0.5rem;
+}
+
+.center-sub {
+    margin-bottom: 4rem;
+    color: var(--main-color);
+    letter-spacing: 2px;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+}
+
+.contact-item {
+    text-align: center;
+}
+
+.contact-item i {
+    font-size: 2rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.contact-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+    color: #d1d1d1;
+}
